@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise Day | My Commitments to You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --soft-white: #fefefe;
+            --pastel-pink: #f8d7da;
+            --warm-beige: #f5e8d0;
+            --subtle-gold: #e6c78b;
+            --text-color: #5a4a42;
+            --shadow-color: rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-color);
+            background-color: var(--soft-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 235, 235, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(245, 232, 208, 0.2) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            color: #8b5a5a;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            color: #7a6a62;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 2rem 1rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Particles Background */
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background-color: var(--subtle-gold);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 15s infinite linear;
+        }
+
+        .particle:nth-child(odd) {
+            background-color: var(--pastel-pink);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.4;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Message Intro */
+        #message-intro {
+            padding: 5rem 2rem;
+            background-color: var(--warm-beige);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .intro-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-content::before {
+            content: "";
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid var(--subtle-gold);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Promise Cards Section */
+        #promises {
+            padding: 5rem 2rem;
+            background-color: var(--soft-white);
+        }
+
+        .promise-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .promise-card {
+            height: 280px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .promise-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-front {
+            background-color: var(--pastel-pink);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card-back {
+            background-color: var(--warm-beige);
+            transform: rotateY(180deg);
+            border: 1px solid var(--subtle-gold);
+            overflow-y: auto;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #8b5a5a;
+        }
+
+        .promise-text {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .promise-card:hover .card-inner {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .promise-card.flipped:hover .card-inner {
+            transform: rotateY(180deg) translateY(-5px);
+        }
+
+        /* One More Promise Section */
+        #extra-promise {
+            padding: 3rem 2rem;
+            text-align: center;
+            background-color: #f9f3e9;
+        }
+
+        .promise-btn {
+            background-color: var(--pastel-pink);
+            color: #8b5a5a;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px var(--shadow-color);
+            font-family: 'Dancing Script', cursive;
+            font-weight: 600;
+            font-size: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .promise-btn:hover {
+            background-color: #f0c6ca;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Final Promise Card */
+        .final-promise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .final-promise-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .final-promise-card {
+            background-color: var(--soft-white);
+            padding: 3rem;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(30px);
+            transition: transform 0.5s ease;
+            border: 2px solid var(--subtle-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-promise-overlay.active .final-promise-card {
+            transform: translateY(0);
+        }
+
+        .final-promise-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #8b5a5a;
+        }
+
+        .final-promise-card p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #8b5a5a;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-btn:hover {
+            color: #5a4a42;
+            transform: rotate(90deg);
+        }
+
+        /* Floating Hearts */
+        .hearts-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff7bac;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: floatHeart 6s linear forwards;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 10px 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .music-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #8b5a5a;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .music-btn:hover {
+            background-color: var(--pastel-pink);
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            font-size: 0.9rem;
+            color: #7a6a62;
+            max-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            transition: max-width 0.5s ease;
+        }
+
+        .music-player:hover .music-info {
+            max-width: 200px;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--warm-beige);
+            color: #7a6a62;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content, .intro-content {
+                padding: 2rem;
+            }
+            
+            .promise-cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .promise-card {
+                height: 250px;
+            }
+            
+            .music-player {
+                bottom: 10px;
+                right: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .promise-cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            #hero, #message-intro, #promises, #extra-promise {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="particles-container" id="particles"></div>
+        <div class="hero-content fade-in">
+            <h1>Happy Promise Day Chttilluu🥰</h1>
+            <p class="subtitle">Not about perfect love, but about staying, understanding, and being consistent.</p>
+            <div class="scroll-indicator">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Message Intro Section -->
+    <section id="message-intro">
+        <div class="intro-content fade-in">
+            <h2>What This Means To Me</h2>
+            <p>Love isn't just a feeling or pretty words. It's showing up every day, even when it's hard. It's choosing patience over frustration, understanding over judgment, and commitment over convenience.</p>
+            <p>It's about the small, consistent actions that build trust over time—listening when I'm tired, trying to understand your perspective, and remembering that we're on the same team.</p>
+            <p>These promises aren't poetic exaggerations. They're real commitments from me to you.</p>
+        </div>
+    </section>
+
+    <!-- Promise Cards Section -->
+    <section id="promises">
+        <div class="container">
+            <h2 class="fade-in">My Promises To You</h2>
+            <p class="subtitle fade-in">Click on each promise to read the details</p>
+            
+            <div class="promise-cards-container">
+                <!-- Promise 1 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-ear-listen"></i></div>
+                            <h3>I Promise to Listen</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">(Mer matladadam start chaste enta baguntado nak telsu, Nen experience chasina adi, I'll never let ur inner child die).I will give you my full attention when you speak, without interrupting or planning my response while you're talking. I'll listen to understand, not just to reply.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 2 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                            <h3>I Promise Patience</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">(Edi main, Metho undale ante opika main ga undaleeee, Nak undo, led oh mer eh chappale)I will be patient with your process, your growth, and your feelings. When we face challenges, I'll remember that good things take time to build and understand.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 3 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                            <h3>I Promise Love you more Everyday</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will Love u no matter what, even when it's difficult.I'll share my thoughts and feelings openly, and create a space where you feel safe to do the same.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 4 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-hands-helping"></i></div>
+                            <h3>I Promise Support</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will stand by you through both challenges and celebrations. I'll be your partner in problem-solving and your cheerleader in pursuing your dreams.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 5 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-heart-circle-check"></i></div>
+                            <h3>I Promise Consistency</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will show up for you consistently, not just when it's easy or convenient. My love will be a steady presence in your life, not just occasional grand gestures.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 6 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-handshake"></i></div>
+                            <h3>I Promise Respect</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will respect your boundaries, your individuality, and your right to have different opinions. I'll honor your needs and treat you with kindness, even in disagreement.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 7 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-face-smile"></i></div>
+                            <h3>I Promise to Grow With You</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will work on myself to become a better partner. I'll learn from our experiences together and be open to changing patterns that don't serve our relationship.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Promise 8 -->
+                <div class="promise-card fade-in" onclick="flipCard(this)">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon"><i class="fas fa-home-heart"></i></div>
+                            <h3>I Promise a Safe Space</h3>
+                            <p>Click to read more</p>
+                        </div>
+                        <div class="card-back">
+                            <p class="promise-text">I will create an environment where you feel emotionally safe to be yourself—vulnerable, imperfect, and authentic—without fear of judgment or rejection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- One More Promise Section -->
+    <section id="extra-promise">
+        <div class="container">
+            <h2 class="fade-in">One More Commitment</h2>
+            <p class="subtitle fade-in">The most important promise of all</p>
+            <button class="promise-btn fade-in" id="final-promise-btn">One More Promise 🤍</button>
+        </div>
+    </section>
+
+    <!-- Final Promise Overlay -->
+    <div class="final-promise-overlay" id="final-promise-overlay">
+        <div class="final-promise-card">
+            <button class="close-btn" id="close-overlay">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>My Final Promise</h3>
+            <p>No matter what challenges we face, what changes life brings, or how difficult things may get, I promise I won't give up on us. I will always choose to work through things together, with patience, understanding, and commitment.( Mek gurtuku unda maa,Poina yr kaka poina yr oka promise chasina, I'll be with u no matter what ani, Poina yr kuda chasina,I'll Love you more n more everyday ani, Epatiki aina oppukuntar ah "Not all promises are fake ani", snap petillu... gurtuku led anukuntalaaaaa..... </p>
+            <div class="hearts-container" id="hearts-container"></div>
+        </div>
+    </div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-btn" id="music-toggle">
+            <i class="fas fa-volume-mute" id="music-icon"></i>
+        </button>
+        <div class="music-info">Gentle background music</div>
+        <audio id="background-music" loop>
+            <!-- We'll use a simple generated tone for music since we can't embed actual music files -->
+            <!-- In a real implementation, you would link to an actual music file -->
+        </audio>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with sincerity for Promise Day 🤍</p>
+        <p>Every promise here is a real commitment I intend to keep.</p>
+    </footer>
+
+    <script>
+        // Particles Background
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 5 and 20px
+                const size = Math.random() * 15 + 5;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation duration
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                
+                // Random animation delay
+                const delay = Math.random() * 5;
+                particle.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(particle);
+            }
+        }
+
+        // Flip Card Animation
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+            
+            // Flip back other cards if needed (optional)
+            // document.querySelectorAll('.promise-card').forEach(otherCard => {
+            //     if (otherCard !== card && otherCard.classList.contains('flipped')) {
+            //         otherCard.classList.remove('flipped');
+            //     }
+            // });
+        }
+
+        // Final Promise Card
+        const finalPromiseBtn = document.getElementById('final-promise-btn');
+        const finalPromiseOverlay = document.getElementById('final-promise-overlay');
+        const closeOverlayBtn = document.getElementById('close-overlay');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        function createHearts() {
+            heartsContainer.innerHTML = '';
+            const heartCount = 15;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '🤍';
+                
+                // Random position
+                heart.style.left = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = Math.random() * 1 + 0.8;
+                heart.style.fontSize = `${size}rem`;
+                
+                // Random animation duration and delay
+                const duration = Math.random() * 3 + 3;
+                const delay = Math.random() * 2;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${delay}s`;
+                
+                heartsContainer.appendChild(heart);
+            }
+            
+            // Remove hearts after animation completes
+            setTimeout(() => {
+                heartsContainer.innerHTML = '';
+            }, 6000);
+        }
+
+        finalPromiseBtn.addEventListener('click', () => {
+            finalPromiseOverlay.classList.add('active');
+            createHearts();
+        });
+
+        closeOverlayBtn.addEventListener('click', () => {
+            finalPromiseOverlay.classList.remove('active');
+        });
+
+        // Close overlay when clicking outside the card
+        finalPromiseOverlay.addEventListener('click', (e) => {
+            if (e.target === finalPromiseOverlay) {
+                finalPromiseOverlay.classList.remove('active');
+            }
+        });
+
+        // Background Music
+        const musicToggle = document.getElementById('music-toggle');
+        const musicIcon = document.getElementById('music-icon');
+        const backgroundMusic = document.getElementById('background-music');
+        let musicPlaying = false;
+
+        // Create simple background music using Web Audio API
+        function createBackgroundMusic() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(440, audioContext.currentTime); // A4 note
+                
+                // Very low volume
+                gainNode.gain.setValueAtTime(0.02, audioContext.currentTime);
+                
+                oscillator.start();
+                
+                // Store references to control later
+                backgroundMusic.audioContext = audioContext;
+                backgroundMusic.oscillator = oscillator;
+                backgroundMusic.gainNode = gainNode;
+                backgroundMusic.created = true;
+                
+            } catch (e) {
+                console.log("Web Audio API not supported in this browser");
+                // Fallback: show message about music
+                musicToggle.innerHTML = '<i class="fas fa-info-circle"></i>';
+                musicToggle.title = "Background music requires Web Audio API support";
+            }
+        }
+
+        function toggleMusic() {
+            if (!backgroundMusic.created) {
+                createBackgroundMusic();
+            }
+            
+            if (musicPlaying) {
+                // Pause music
+                backgroundMusic.gainNode.gain.setValueAtTime(0, backgroundMusic.audioContext.currentTime);
+                musicIcon.classList.remove('fa-volume-up');
+                musicIcon.classList.add('fa-volume-mute');
+                musicPlaying = false;
+            } else {
+                // Play music
+                if (backgroundMusic.audioContext.state === 'suspended') {
+                    backgroundMusic.audioContext.resume();
+                }
+                backgroundMusic.gainNode.gain.setValueAtTime(0.02, backgroundMusic.audioContext.currentTime);
+                musicIcon.classList.remove('fa-volume-mute');
+                musicIcon.classList.add('fa-volume-up');
+                musicPlaying = true;
+            }
+        }
+
+        musicToggle.addEventListener('click', toggleMusic);
+
+        // Scroll Animations
+        function checkScroll() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Smooth Scrolling for Navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize everything when page loads
+        window.addEventListener('DOMContentLoaded', () => {
+            // Create particles
+            createParticles();
+            
+            // Initial check for scroll animations
+            checkScroll();
+            
+            // Set up scroll event listener
+            window.addEventListener('scroll', checkScroll);
+            
+            // Create initial background music (paused)
+            createBackgroundMusic();
+            
+            // Flip back all cards when clicking outside (optional)
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.promise-card')) {
+                    document.querySelectorAll('.promise-card.flipped').forEach(card => {
+                        card.classList.remove('flipped');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
